@@ -3,6 +3,8 @@ package ui;
 import util.InputUtil;
 
 public class MainMenu {
+    AdminDashboard adminDashboard = new AdminDashboard();
+    UserDashboard userDashboard = new UserDashboard();
 
     public void start(){
 
@@ -10,18 +12,18 @@ public class MainMenu {
 
         while(run){
             show();
-            char choice = InputUtil.getChar('a','c');
+            int choice = InputUtil.getInt(1,3);
             switch (choice)
             {
-                case 'a':
-
+                case 1:
+                    userDashboard.startUser();
                 break;
 
-                case 'b':
-
+                case 2:
+                    adminDashboard.adminLogIn();
                 break;
 
-                case 'c':
+                case 3:
                     System.out.println("Thank you...");
                     run = false;
             }
@@ -32,9 +34,9 @@ public class MainMenu {
         System.out.println("------------------------------------------------------------------------------------------------------------------------------------------");
         System.out.println("""
                 
-                A. User Dashboard.
-                B. Admin Dashboard.
-                C. Exit!.
+                1. User Dashboard.
+                2. Admin Dashboard.
+                3. Exit!.
                   """);
         System.out.println("------------------------------------------------------------------------------------------------------------------------------------------");
     }

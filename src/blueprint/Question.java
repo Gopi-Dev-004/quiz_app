@@ -1,8 +1,9 @@
 package blueprint;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Question {
+public class Question implements Serializable {
     private String question;
     private ArrayList<String> options;
     private char answer;

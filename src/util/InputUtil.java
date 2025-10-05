@@ -1,10 +1,12 @@
 package util;
 
+import java.io.IOException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class InputUtil {
 
-    static Scanner scan = new Scanner(System.in);
+   public  static Scanner scan = new Scanner(System.in);
 
     public static String getString(){
         while(true){
@@ -15,6 +17,28 @@ public class InputUtil {
             else
                 return input;
         }
+    }
+
+    public static int getInt(int from , int to){
+        int n=0;
+            while (true) {
+
+                System.out.print("Enter : ");
+                try {
+                    n = scan.nextInt();
+                    scan.nextLine();
+                    if (!(n >= from && to >= n)) {
+                        System.out.println("Invalid Input try again!!!");
+                        System.out.println("Enter input from " + from + " to " + to);
+                    }
+                    break;
+
+                } catch (InputMismatchException e) {
+                    System.out.println("Unexcepted Input ");
+                    getInt(from, to);
+                }
+            }
+        return n;
     }
 
     public static char getChar(char from , char to){
