@@ -63,6 +63,43 @@ public class QuestionService {
 
     }
 
-    //public ArrayList<Question> alterExistFile(){}
+    public int showOption(){
+        System.out.println("""
+                What you want to perform ?
+                
+                1. Append question
+                2. Update question
+                3. Delete question
+                0. Back menu
+                """);
 
+        return InputUtil.getInt(0,3);
+    }
+
+    public void alterExistFile(){
+        int filePlace = chooseFiles();
+        if(filePlace == 0){
+            throw new RuntimeException("File not found !!!");
+        }
+         while(true){
+
+             int choice = showOption();
+
+             if(choice == 0)break;
+             else if (choice == 1);
+             else if (choice == 2);
+             else if(choice == 3);
+
+
+         }
+    }
+
+    public int chooseFiles(){
+        System.out.println("\nChoose your file... ");
+        int fPlace = FileUtil.showFile();
+        if(fPlace == 0)
+            return 0;
+
+        return InputUtil.getInt(1,fPlace);
+    }
 }

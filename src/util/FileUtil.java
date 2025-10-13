@@ -31,11 +31,11 @@ public class FileUtil {
     }
 
     public static void addQuestions(String fileName, ArrayList<Question> questions){
-        File file= new File("resources/QuizFiles"+File.separator+fileName+".txt");
+        File file = new File("resources/QuizFiles"+File.separator+fileName+".txt");
         writeObject(file,questions);
     }
 
-    public   static <T> void writeObject(File file, ArrayList<T> obj){
+    public  static <T> void writeObject(File file, ArrayList<T> obj){
         try(
                 FileOutputStream fos = new FileOutputStream(file);
                 ObjectOutputStream oos = new ObjectOutputStream(fos)
@@ -46,6 +46,19 @@ public class FileUtil {
         } catch (Exception e) {
             System.out.println(e);
         }
+    }
+
+    public static int showFile(){
+        File files = new File("resources/QuizFiles");
+        String[] fileName = files.list();
+        if(fileName == null) return 0;
+
+        int order = 1;
+        for(String f : fileName){
+            System.out.println(order+". "+f.substring(0,f.length()-4));
+            order++;
+        }
+        return order;
     }
 
 }

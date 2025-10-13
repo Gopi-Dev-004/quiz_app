@@ -44,7 +44,7 @@ public class AdminDashboard {
                     questionService.createNewQuizFile();
                     break;
                 case 2:
-                    //alter existing file
+                    questionService.alterExistFile();
                     break;
                 case 3:
                     //demo quiz
